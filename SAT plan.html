@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT 2026 Study Roadmap — Target 1350+</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0c10;
+    --surface: #12151c;
+    --surface2: #1a1e28;
+    --border: #252a38;
+    --rw: #f7c948;
+    --rw-dim: rgba(247,201,72,0.12);
+    --math: #4fc3f7;
+    --math-dim: rgba(79,195,247,0.12);
+    --done: #4ade80;
+    --done-dim: rgba(74,222,128,0.1);
+    --p1: #e879f9;
+    --p2: #fb923c;
+    --p3: #4ade80;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .title-block h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--rw) 0%, var(--math) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .title-block p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-top: 2px;
+  }
+
+  .score-targets { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .target-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    min-width: 90px;
+  }
+
+  .target-chip .label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  .target-chip .current { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+  .target-chip .arrow { font-size: 0.7rem; color: var(--muted); }
+  .target-chip .goal { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; font-weight: 500; }
+  .target-chip.rw-chip .current { color: var(--rw); }
+  .target-chip.rw-chip .goal { color: var(--rw); opacity: 0.7; }
+  .target-chip.math-chip .current { color: var(--math); }
+  .target-chip.math-chip .goal { color: var(--math); opacity: 0.7; }
+  .target-chip.total-chip .current { color: #a78bfa; }
+  .target-chip.total-chip .goal { color: #a78bfa; opacity: 0.7; }
+
+  .progress-section {
+    padding: 16px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .prog-item { flex: 1; min-width: 180px; }
+
+  .prog-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .prog-label span:last-child { color: var(--text); }
+
+  .prog-bar { height: 6px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+  .prog-fill.rw { background: linear-gradient(90deg, var(--rw), #fbbf24); }
+  .prog-fill.math { background: linear-gradient(90deg, var(--math), #38bdf8); }
+  .prog-fill.total { background: linear-gradient(90deg, #a78bfa, #818cf8); }
+
+  .filters {
+    padding: 16px 32px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .filter-btn {
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Noto Sans', sans-serif;
+  }
+
+  .filter-btn:hover { border-color: var(--text); color: var(--text); }
+  .filter-btn.active { background: var(--surface2); color: var(--text); border-color: #4a5568; }
+  .filter-btn.rw-btn.active { background: var(--rw-dim); color: var(--rw); border-color: var(--rw); }
+  .filter-btn.math-btn.active { background: var(--math-dim); color: var(--math); border-color: var(--math); }
+  .filter-btn.done-btn.active { background: var(--done-dim); color: var(--done); border-color: var(--done); }
+
+  .filter-sep { width: 1px; height: 20px; background: var(--border); }
+
+  #search-input {
+    padding: 5px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    color: var(--text);
+    font-size: 0.78rem;
+    font-family: 'Noto Sans', sans-serif;
+    outline: none;
+    width: 200px;
+    transition: border-color 0.15s;
+  }
+
+  #search-input:focus { border-color: #4a5568; }
+  #search-input::placeholder { color: var(--muted); }
+
+  .main { padding: 24px 32px; max-width: 1400px; margin: 0 auto; }
+
+  .month-block { margin-bottom: 40px; }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .month-name { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; }
+
+  .phase-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-weight: 500;
+  }
+
+  .phase-1 { background: rgba(232,121,249,0.12); color: var(--p1); border: 1px solid rgba(232,121,249,0.25); }
+  .phase-2 { background: rgba(251,146,60,0.12); color: var(--p2); border: 1px solid rgba(251,146,60,0.25); }
+  .phase-3 { background: rgba(74,222,128,0.12); color: var(--p3); border: 1px solid rgba(74,222,128,0.25); }
+
+  .month-stats {
+    margin-left: auto;
+    display: flex;
+    gap: 12px;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .week-group { margin-bottom: 24px; }
+
+  .week-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    padding-left: 2px;
+  }
+
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 8px;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 14px 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .day-card:hover { border-color: #374151; background: var(--surface2); transform: translateY(-1px); }
+  .day-card.done { background: rgba(74,222,128,0.04); border-color: rgba(74,222,128,0.2); }
+  .day-card.done .topic-text { text-decoration: line-through; color: var(--muted); }
+  .day-card.done .detail-list { opacity: 0.4; }
+  .day-card.rw-card { border-left: 3px solid rgba(247,201,72,0.4); }
+  .day-card.math-card { border-left: 3px solid rgba(79,195,247,0.4); }
+  .day-card.rw-card.done { border-left-color: var(--done); }
+  .day-card.math-card.done { border-left-color: var(--done); }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    margin-top: 2px;
+  }
+
+  .day-card.rw-card .check-box { border-color: rgba(247,201,72,0.3); }
+  .day-card.math-card .check-box { border-color: rgba(79,195,247,0.3); }
+  .day-card.done .check-box { background: var(--done); border-color: var(--done); color: #000; }
+  .check-icon { display: none; font-size: 12px; font-weight: 700; }
+  .day-card.done .check-icon { display: block; }
+
+  .card-content { flex: 1; min-width: 0; }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .date-text { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+
+  .day-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; padding: 1px 6px; border-radius: 3px; font-weight: 500; }
+  .rw-badge { background: var(--rw-dim); color: var(--rw); }
+  .math-badge { background: var(--math-dim); color: var(--math); }
+
+  .domain-tag { font-size: 0.62rem; color: var(--muted); font-family: 'IBM Plex Mono', monospace; margin-left: auto; }
+
+  .topic-text { font-size: 0.84rem; font-weight: 600; color: var(--text); line-height: 1.4; transition: color 0.15s; margin-bottom: 6px; }
+
+  /* ── DETAIL LIST (new) ── */
+  .detail-list {
+    list-style: none;
+    margin-top: 4px;
+    transition: opacity 0.15s;
+  }
+
+  .detail-list li {
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.5;
+    padding: 1px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .detail-list li::before {
+    content: '›';
+    position: absolute;
+    left: 3px;
+    color: var(--border);
+  }
+
+  .day-card.rw-card .detail-list li::before { color: rgba(247,201,72,0.4); }
+  .day-card.math-card .detail-list li::before { color: rgba(79,195,247,0.4); }
+
+  /* Time estimate pill */
+  .time-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 1px 7px;
+    margin-top: 7px;
+  }
+
+  /* Notes */
+  .note-area { display: none; margin-top: 8px; }
+  .day-card.has-note .note-area, .day-card.expanded .note-area { display: block; }
+
+  .note-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    color: var(--text);
+    font-family: 'Noto Sans', sans-serif;
+    resize: vertical;
+    min-height: 50px;
+    outline: none;
+  }
+
+  .note-input:focus { border-color: #374151; }
+  .note-input::placeholder { color: var(--muted); }
+
+  .note-btn {
+    font-size: 0.68rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 2px 0;
+    font-family: 'Noto Sans', sans-serif;
+    margin-top: 4px;
+    display: block;
+  }
+
+  .note-btn:hover { color: var(--text); }
+
+  .day-card.today { border-color: var(--math) !important; box-shadow: 0 0 0 1px rgba(79,195,247,0.2); }
+
+  .today-dot { display: none; width: 6px; height: 6px; border-radius: 50%; background: var(--math); flex-shrink: 0; margin-top: 7px; }
+  .day-card.today .today-dot { display: block; }
+
+  .day-card.hidden { display: none; }
+
+  .legend { display: flex; gap: 20px; padding: 0 32px 16px; flex-wrap: wrap; }
+
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 0.85rem; display: none; }
+
+  .reset-btn {
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(239,68,68,0.3);
+    background: rgba(239,68,68,0.07);
+    color: #f87171;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'IBM Plex Mono', monospace;
+    margin-left: auto;
+  }
+
+  .reset-btn:hover { background: rgba(239,68,68,0.15); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .header, .progress-section, .filters, .main { padding-left: 16px; padding-right: 16px; }
+    .title-block h1 { font-size: 1.2rem; }
+    .score-targets { gap: 8px; }
+    .week-grid { grid-template-columns: 1fr; }
+    #search-input { width: 100%; }
+    .legend { padding-left: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="title-block">
+      <h1>📚 SAT 2026 Study Roadmap</h1>
+      <p>Jun 1 → Aug 31, 2026 &nbsp;·&nbsp; 79 study days &nbsp;·&nbsp; Sundays off</p>
+    </div>
+    <div class="score-targets">
+      <div class="target-chip rw-chip">
+        <span class="label">R&W</span>
+        <span class="current">410</span>
+        <span class="arrow">→ target</span>
+        <span class="goal">620+</span>
+      </div>
+      <div class="target-chip math-chip">
+        <span class="label">Math</span>
+        <span class="current">640</span>
+        <span class="arrow">→ target</span>
+        <span class="goal">730+</span>
+      </div>
+      <div class="target-chip total-chip">
+        <span class="label">Total</span>
+        <span class="current">1050</span>
+        <span class="arrow">→ target</span>
+        <span class="goal">1350+</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="prog-item">
+    <div class="prog-label">
+      <span>📖 R&W completed</span>
+      <span id="rw-prog-text">0 / 40</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill rw" id="rw-prog-bar" style="width:0%"></div></div>
+  </div>
+  <div class="prog-item">
+    <div class="prog-label">
+      <span>🔢 Math completed</span>
+      <span id="math-prog-text">0 / 39</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill math" id="math-prog-bar" style="width:0%"></div></div>
+  </div>
+  <div class="prog-item">
+    <div class="prog-label">
+      <span>✅ Overall progress</span>
+      <span id="total-prog-text">0 / 79</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill total" id="total-prog-bar" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="filters">
+  <button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn rw-btn" data-filter="RW" onclick="setFilter('RW',this)">📖 R&W</button>
+  <button class="filter-btn math-btn" data-filter="MATH" onclick="setFilter('MATH',this)">🔢 Math</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" data-filter="p1" onclick="setFilter('p1',this)">Phase 1 – Foundation</button>
+  <button class="filter-btn" data-filter="p2" onclick="setFilter('p2',this)">Phase 2 – Deep Practice</button>
+  <button class="filter-btn" data-filter="p3" onclick="setFilter('p3',this)">Phase 3 – Mock & Exam</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn done-btn" data-filter="done" onclick="setFilter('done',this)">✅ Completed</button>
+  <button class="filter-btn" data-filter="todo" onclick="setFilter('todo',this)">⏳ Pending</button>
+  <input type="text" id="search-input" placeholder="🔍 Search topics..." oninput="doSearch(this.value)">
+  <button class="reset-btn" onclick="resetAll()">🗑 Reset progress</button>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--rw)"></div> Reading & Writing</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--math)"></div> Math</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--done)"></div> Completed</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--p1)"></div> Phase 1 – Foundation (Jun)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--p2)"></div> Phase 2 – Deep Practice (Jul)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--p3)"></div> Phase 3 – Mock & Exam (Aug)</div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main-content"></div>
+<div class="empty-state" id="empty-state">No results found.</div>
+
+<script>
+// ── DETAILED SCHEDULE ──
+// Each entry now includes:
+//   details: bullet points of what to actually do that day
+//   minutes: estimated study time
+const SCHEDULE = [
+  // ── JUNE ── Phase 1: Foundation
+  {
+    date:"2026-06-01", weekday:"Mon", subject:"RW", phase:1,
+    topic:"Reading – Main Idea & Central Theme",
+    domain:"Information and Ideas",
+    minutes:60,
+    details:[
+      "Read 2 short passages (~100 words each) and write 1-sentence summaries",
+      "Practice the 'headline test': can you summarize each paragraph in 5 words?",
+      "Do 10 Khan Academy 'Central Idea' questions; review every wrong answer",
+      "Flashcard: 'central idea' vs 'supporting detail' vs 'author's purpose'"
+    ]
+  },
+  {
+    date:"2026-06-02", weekday:"Tue", subject:"MATH", phase:1,
+    topic:"Algebra – Solving Linear Equations",
+    domain:"Algebra",
+    minutes:60,
+    details:[
+      "Review: isolating variables, distributing, combining like terms",
+      "Solve 20 one-variable equations (mix of integer and fractional coefficients)",
+      "Practice 'checking your answer' by substituting back into the original equation",
+      "Do 10 SAT-style linear equation questions from College Board practice"
+    ]
+  },
+  {
+    date:"2026-06-03", weekday:"Wed", subject:"RW", phase:1,
+    topic:"Reading – Supporting Details & Evidence",
+    domain:"Information and Ideas",
+    minutes:60,
+    details:[
+      "Learn to distinguish: main claim vs. evidence vs. example",
+      "Practice 'cite evidence' question type: find the line that best supports the answer",
+      "Work 12 evidence-based questions from CB Reading practice",
+      "Tip: always go back to the passage — never answer from memory"
+    ]
+  },
+  {
+    date:"2026-06-04", weekday:"Thu", subject:"MATH", phase:1,
+    topic:"Algebra – Systems of Two Equations",
+    domain:"Algebra",
+    minutes:60,
+    details:[
+      "Review substitution method and elimination method",
+      "Solve 15 systems: 5 by substitution, 5 by elimination, 5 mixed",
+      "Special cases: no solution (parallel lines) vs. infinitely many solutions",
+      "Practice 8 SAT word problems that require setting up a system of equations"
+    ]
+  },
+  {
+    date:"2026-06-05", weekday:"Fri", subject:"RW", phase:1,
+    topic:"Reading – Inference & Implication",
+    domain:"Information and Ideas",
+    minutes:60,
+    details:[
+      "Understand: 'most strongly suggested' ≠ directly stated",
+      "Practice distinguishing valid inferences from over-interpretations",
+      "Do 15 inference questions from 3 different passage types",
+      "Strategy: rule out answers that require outside knowledge or are too extreme"
+    ]
+  },
+  {
+    date:"2026-06-06", weekday:"Sat", subject:"MATH", phase:1,
+    topic:"Algebra – Inequalities & Solution Sets",
+    domain:"Algebra",
+    minutes:60,
+    details:[
+      "Review inequality rules (flip sign when multiplying/dividing by negative)",
+      "Solve 10 linear inequalities and graph solution sets on a number line",
+      "Practice compound inequalities (AND vs. OR) with 8 problems",
+      "Do 8 SAT-style inequality word problems; translate conditions into inequalities"
+    ]
+  },
+  {
+    date:"2026-06-08", weekday:"Mon", subject:"RW", phase:1,
+    topic:"Reading – Vocabulary in Context",
+    domain:"Information and Ideas",
+    minutes:55,
+    details:[
+      "Strategy: don't guess from word appearance — re-read the sentence with each option",
+      "Focus on tone and context: positive/negative/neutral register",
+      "Study 20 high-frequency SAT words (use College Board word list)",
+      "Do 15 'words in context' practice questions; note which words are multi-meaning"
+    ]
+  },
+  {
+    date:"2026-06-09", weekday:"Tue", subject:"MATH", phase:1,
+    topic:"Algebra – Linear Functions & Graphs",
+    domain:"Algebra",
+    minutes:60,
+    details:[
+      "Review slope-intercept form y = mx + b; meaning of m and b",
+      "Practice finding slope from two points, from a table, from an equation",
+      "Interpret graphs: what does a steeper slope mean in context?",
+      "Do 12 SAT questions mixing graph reading and equation writing"
+    ]
+  },
+  {
+    date:"2026-06-10", weekday:"Wed", subject:"RW", phase:1,
+    topic:"Reading – Analyzing Author's Perspective",
+    domain:"Information and Ideas",
+    minutes:60,
+    details:[
+      "Identify: Is the author pro/con/neutral about the topic?",
+      "Look for loaded language, rhetorical questions, and tone shifts",
+      "Practice with 2 paired passages: compare how each author views the same issue",
+      "Do 12 perspective/purpose questions; eliminate answers that misread tone"
+    ]
+  },
+  {
+    date:"2026-06-11", weekday:"Thu", subject:"MATH", phase:1,
+    topic:"Algebra – Quadratic Functions & Parabolas",
+    domain:"Algebra",
+    minutes:65,
+    details:[
+      "Review standard form y = ax²+bx+c and vertex form y = a(x-h)²+k",
+      "Identify vertex, axis of symmetry, direction of opening",
+      "Convert between standard and vertex form by completing the square",
+      "Do 12 SAT questions: find vertex, roots, or y-intercept from an equation"
+    ]
+  },
+  {
+    date:"2026-06-12", weekday:"Fri", subject:"RW", phase:1,
+    topic:"Mini Quiz – Information & Ideas",
+    domain:"Information and Ideas",
+    minutes:45,
+    details:[
+      "Timed drill: 20 questions in 20 minutes covering all topics from this week",
+      "Topics: main idea, supporting details, inference, vocabulary, author's perspective",
+      "After quiz: categorize errors (careless vs. conceptual) and review each wrong answer",
+      "Adjust weak spots: schedule extra review for question types with >2 errors"
+    ]
+  },
+  {
+    date:"2026-06-13", weekday:"Sat", subject:"MATH", phase:1,
+    topic:"Mini Quiz – Algebra Fundamentals",
+    domain:"Algebra",
+    minutes:45,
+    details:[
+      "Timed drill: 20 questions in 25 minutes (linear, systems, inequalities, quadratics)",
+      "Mix of no-calculator and calculator-allowed problems",
+      "After quiz: tally errors by type; note which algebra rules are shaky",
+      "Review SAT formula sheet: identify which formulas you still need to memorize"
+    ]
+  },
+  {
+    date:"2026-06-15", weekday:"Mon", subject:"RW", phase:1,
+    topic:"Text Structure – Paragraph Purpose",
+    domain:"Craft and Structure",
+    minutes:60,
+    details:[
+      "Learn 6 paragraph roles: introduce, provide background, present claim, give evidence, concede/counter, conclude",
+      "For each passage, label each paragraph's function before answering questions",
+      "Do 12 'function of this paragraph' SAT questions",
+      "Practice: 'this paragraph primarily serves to…' — narrow to 2 choices first"
+    ]
+  },
+  {
+    date:"2026-06-16", weekday:"Tue", subject:"MATH", phase:1,
+    topic:"Advanced Math – Complex Systems of Equations",
+    domain:"Advanced Math",
+    minutes:65,
+    details:[
+      "Systems with one linear + one quadratic equation: substitution only",
+      "Find number of intersections using the discriminant",
+      "Practice 10 mixed-type systems; draw a quick sketch to visualize",
+      "Do 8 SAT Advanced Math problems involving nonlinear systems"
+    ]
+  },
+  {
+    date:"2026-06-17", weekday:"Wed", subject:"RW", phase:1,
+    topic:"Text Structure – Function of a Sentence or Word",
+    domain:"Craft and Structure",
+    minutes:60,
+    details:[
+      "'Why does the author include this sentence?' — ask how it relates to surrounding text",
+      "Categories: illustration, contrast, transition, qualification, summary",
+      "Do 14 sentence-function questions; practice eliminating 'too broad' or 'too narrow' answers",
+      "Tip: the answer almost always connects to the paragraph's main purpose"
+    ]
+  },
+  {
+    date:"2026-06-18", weekday:"Thu", subject:"MATH", phase:1,
+    topic:"Advanced Math – Polynomials & Factoring",
+    domain:"Advanced Math",
+    minutes:65,
+    details:[
+      "Review factoring: GCF, difference of squares, sum/product method (trinomials)",
+      "Factor and solve 15 polynomial equations",
+      "Polynomial long division and synthetic division basics",
+      "Do 10 SAT problems involving factoring to find roots or simplify expressions"
+    ]
+  },
+  {
+    date:"2026-06-19", weekday:"Fri", subject:"RW", phase:1,
+    topic:"Text Structure – Dual/Paired Passages",
+    domain:"Craft and Structure",
+    minutes:65,
+    details:[
+      "Strategy for paired passages: read Passage 1 → answer Passage 1 Qs → read Passage 2 → answer all",
+      "Identify: agree, disagree, or partially overlap?",
+      "Practice relationship question types: 'the author of P2 would most likely respond to P1 by…'",
+      "Do 1 full paired-passage set (10 questions) under timed conditions"
+    ]
+  },
+  {
+    date:"2026-06-20", weekday:"Sat", subject:"MATH", phase:1,
+    topic:"Advanced Math – Radicals & Exponents",
+    domain:"Advanced Math",
+    minutes:60,
+    details:[
+      "Rules: product, quotient, power rules for exponents; converting between radical and rational exponent form",
+      "Simplify 20 radical/exponent expressions",
+      "Solve 10 equations involving radicals (check for extraneous solutions!)",
+      "Do 8 SAT problems: often appear as simplification or equation-solving tasks"
+    ]
+  },
+  {
+    date:"2026-06-22", weekday:"Mon", subject:"RW", phase:1,
+    topic:"Expression of Ideas – Transitions & Logical Flow",
+    domain:"Expression of Ideas",
+    minutes:60,
+    details:[
+      "Learn 5 transition categories: addition, contrast, cause/effect, sequence, emphasis",
+      "For each category, memorize 3-4 signal words (e.g. 'however', 'therefore', 'furthermore')",
+      "Do 15 transition questions: choose the word that correctly shows the logical relationship",
+      "Strategy: read the sentence before AND after the blank before choosing"
+    ]
+  },
+  {
+    date:"2026-06-23", weekday:"Tue", subject:"MATH", phase:1,
+    topic:"Advanced Math – Composite & Transformed Functions",
+    domain:"Advanced Math",
+    minutes:65,
+    details:[
+      "Evaluate f(g(x)) and g(f(x)) for given functions",
+      "Understand transformations: f(x)+k (shift up/down), f(x+h) (shift left/right), af(x) (stretch)",
+      "Practice 12 composite function problems",
+      "Do 8 SAT problems interpreting function notation and transformations on graphs"
+    ]
+  },
+  {
+    date:"2026-06-24", weekday:"Wed", subject:"RW", phase:1,
+    topic:"Expression of Ideas – Organizing Information",
+    domain:"Expression of Ideas",
+    minutes:60,
+    details:[
+      "'Where should this sentence go?' — evaluate logical order and coherence",
+      "'Should the author add/delete/keep this information?' — test relevance",
+      "Do 14 organization and relevance questions",
+      "Tip: the correct placement always improves the flow; try each position mentally"
+    ]
+  },
+  {
+    date:"2026-06-25", weekday:"Thu", subject:"MATH", phase:1,
+    topic:"Advanced Math – Rational Expressions",
+    domain:"Advanced Math",
+    minutes:65,
+    details:[
+      "Simplify rational expressions by factoring numerator and denominator",
+      "Add/subtract rational expressions with different denominators (find LCD)",
+      "Solve rational equations; identify restrictions (denominator ≠ 0)",
+      "Do 10 SAT problems: often involve simplification or solving rational equations"
+    ]
+  },
+  {
+    date:"2026-06-26", weekday:"Fri", subject:"RW", phase:1,
+    topic:"Phase 1 R&W Review – Weeks 1–4",
+    domain:"Review",
+    minutes:70,
+    details:[
+      "Make a 1-page summary of all R&W question types covered (main idea → organization)",
+      "Redo 10 questions you got wrong earlier this month",
+      "Identify your 2 weakest question types and write your own strategy note for each",
+      "Optional: do 1 timed R&W section (27 questions, 32 minutes) as a self-check"
+    ]
+  },
+  {
+    date:"2026-06-27", weekday:"Sat", subject:"MATH", phase:1,
+    topic:"Phase 1 Math Review – Weeks 1–4",
+    domain:"Review",
+    minutes:70,
+    details:[
+      "Make a 1-page summary of all algebra & advanced math formulas covered",
+      "Redo 10 questions you got wrong; write out WHY each answer is correct",
+      "Practice set-up: given a word problem, write the equation before solving",
+      "Optional: do 1 timed Math section (22 questions, 35 minutes) as a self-check"
+    ]
+  },
+  {
+    date:"2026-06-29", weekday:"Mon", subject:"RW", phase:1,
+    topic:"Grammar – Sentence Boundaries & Basic Punctuation",
+    domain:"Standard English Conventions",
+    minutes:60,
+    details:[
+      "Master: sentence vs. fragment vs. run-on; use a period, semicolon, or coordinating conjunction",
+      "Practice the FANBOYS rule (For, And, Nor, But, Or, Yet, So) for joining clauses",
+      "Comma rules: after introductory phrase, in a list, before FANBOYS in compound sentence",
+      "Do 15 sentence boundary SAT questions; check each for independent vs. dependent clauses"
+    ]
+  },
+  {
+    date:"2026-06-30", weekday:"Tue", subject:"MATH", phase:1,
+    topic:"Data Analysis – Mean, Median, Mode & Range",
+    domain:"Problem-Solving & Data",
+    minutes:60,
+    details:[
+      "Review: mean (arithmetic average), median (middle value), mode (most frequent), range",
+      "When does median differ significantly from mean? (skewed data, outliers)",
+      "Practice 12 problems including 'find the missing value given the mean'",
+      "Do 8 SAT data analysis questions from tables or bar charts; read labels carefully"
+    ]
+  },
+
+  // ── JULY ── Phase 2: Deep Practice
+  {
+    date:"2026-07-01", weekday:"Wed", subject:"RW", phase:2,
+    topic:"Advanced Vocabulary – SAT Word-in-Context",
+    domain:"Information and Ideas",
+    minutes:55,
+    details:[
+      "Expand beyond definitions: understand connotation (positive/negative nuance)",
+      "Study 25 commonly tested SAT words; create example sentences for each",
+      "Practice the 4-answer elimination method: which words DON'T fit the tone?",
+      "Do 18 word-in-context questions under light time pressure"
+    ]
+  },
+  {
+    date:"2026-07-02", weekday:"Thu", subject:"MATH", phase:2,
+    topic:"Advanced Algebra – Systems of Equations (Deep Dive)",
+    domain:"Algebra",
+    minutes:65,
+    details:[
+      "Solve 3-variable systems using elimination; identify when a unique solution exists",
+      "Practice problems where you must determine the number of solutions (0, 1, or ∞)",
+      "Work on multi-step word problems requiring 2 equations with 2 unknowns",
+      "Do 10 SAT-level system problems including non-standard setups"
+    ]
+  },
+  {
+    date:"2026-07-03", weekday:"Fri", subject:"RW", phase:2,
+    topic:"Reading – Interpreting Data & Charts in Passages",
+    domain:"Information and Ideas",
+    minutes:60,
+    details:[
+      "Read graphs/tables before reading the passage text; note axis labels and units",
+      "Practice connecting chart data to specific claims in the passage",
+      "Question types: 'which graph best supports…', 'according to the figure…'",
+      "Do 12 data-interpretation questions; avoid answering from the passage if the Q says 'according to figure'"
+    ]
+  },
+  {
+    date:"2026-07-04", weekday:"Sat", subject:"MATH", phase:2,
+    topic:"Algebra – Strategic Word Problems",
+    domain:"Algebra",
+    minutes:65,
+    details:[
+      "Step 1: define variables explicitly before writing equations",
+      "Step 2: translate key phrases ('increased by', 'less than', 'twice as many')",
+      "Practice 15 word problems: rates, mixtures, ages, work/time scenarios",
+      "Do 10 SAT word problems; time yourself (avg 90 seconds each)"
+    ]
+  },
+  {
+    date:"2026-07-06", weekday:"Mon", subject:"RW", phase:2,
+    topic:"Reading – Science Passages",
+    domain:"Information and Ideas",
+    minutes:65,
+    details:[
+      "Science passages often have: hypothesis → experiment → results → conclusion structure",
+      "Key: distinguish what the data SHOWS vs. what the author CLAIMS",
+      "Practice identifying hedging language ('suggests', 'may indicate', 'is consistent with')",
+      "Do 1 full science passage set (10 questions, 13 minutes) under timed conditions"
+    ]
+  },
+  {
+    date:"2026-07-07", weekday:"Tue", subject:"MATH", phase:2,
+    topic:"Advanced Math – Quadratic Formula & Discriminant",
+    domain:"Advanced Math",
+    minutes:65,
+    details:[
+      "Master the quadratic formula; derive it once from completing the square",
+      "Discriminant (b²−4ac): >0 → two real roots; =0 → one root; <0 → no real roots",
+      "Practice 15 quadratics that can't be easily factored",
+      "Do 10 SAT problems using the discriminant to determine the number of solutions"
+    ]
+  },
+  {
+    date:"2026-07-08", weekday:"Wed", subject:"RW", phase:2,
+    topic:"Reading – History & Social Studies Passages",
+    domain:"Information and Ideas",
+    minutes:65,
+    details:[
+      "These passages often present a historical argument or compare two perspectives",
+      "Look for: author's thesis, historical evidence cited, and any bias or perspective",
+      "Practice with a Founding-era excerpt and a modern social science passage",
+      "Do 1 full history/social passage set (10 questions) timed at 13 minutes"
+    ]
+  },
+  {
+    date:"2026-07-09", weekday:"Thu", subject:"MATH", phase:2,
+    topic:"Advanced Math – Exponential Growth & Decay",
+    domain:"Advanced Math",
+    minutes:60,
+    details:[
+      "Formula: y = a·b^t where b > 1 is growth, 0 < b < 1 is decay",
+      "Convert between percent change and base: 5% growth → b = 1.05",
+      "Practice 12 exponential problems: population, investment, radioactive decay",
+      "Do 8 SAT problems; watch for 'initial value', 'rate', and 'after t years' phrasing"
+    ]
+  },
+  {
+    date:"2026-07-10", weekday:"Fri", subject:"RW", phase:2,
+    topic:"Expression – Adding, Deleting & Replacing Information",
+    domain:"Expression of Ideas",
+    minutes:60,
+    details:[
+      "Add: 'Does this new sentence help the paragraph's main purpose?'",
+      "Delete: 'Does removing this sentence hurt the meaning?'",
+      "Replace: 'Which option best maintains tone AND adds relevant information?'",
+      "Do 16 add/delete/replace questions; always re-read the surrounding 2 sentences"
+    ]
+  },
+  {
+    date:"2026-07-11", weekday:"Sat", subject:"MATH", phase:2,
+    topic:"Advanced Math – Absolute Value Equations & Inequalities",
+    domain:"Advanced Math",
+    minutes:60,
+    details:[
+      "|x| = a → x = a or x = −a; always check for extraneous solutions",
+      "|x| < a → −a < x < a; |x| > a → x < −a or x > a",
+      "Solve 15 absolute value equations and 10 absolute value inequalities",
+      "Do 8 SAT problems; many appear in word-problem disguise"
+    ]
+  },
+  {
+    date:"2026-07-13", weekday:"Mon", subject:"RW", phase:2,
+    topic:"Expression – Optimal Sentence & Paragraph Ordering",
+    domain:"Expression of Ideas",
+    minutes:60,
+    details:[
+      "Test each position: does this sentence logically follow from the one before?",
+      "Look for pronoun references as clues (a pronoun must follow its antecedent)",
+      "Do 12 ordering questions; read the full paragraph aloud with each option",
+      "Tip: the first sentence introduces, middle sentences develop, final sentence wraps up"
+    ]
+  },
+  {
+    date:"2026-07-14", weekday:"Tue", subject:"MATH", phase:2,
+    topic:"Data Analysis – Linear vs. Exponential Models",
+    domain:"Problem-Solving & Data",
+    minutes:65,
+    details:[
+      "Linear: constant rate of change (y = mx + b); Exponential: constant percent change",
+      "From a table: check if differences are constant (linear) or ratios are constant (exponential)",
+      "Write the equation of a model from given data points",
+      "Do 10 SAT data interpretation problems involving model selection and prediction"
+    ]
+  },
+  {
+    date:"2026-07-15", weekday:"Wed", subject:"RW", phase:2,
+    topic:"Expression – Adjusting Tone & Style",
+    domain:"Expression of Ideas",
+    minutes:60,
+    details:[
+      "Match register: formal academic vs. informal conversational",
+      "Identify tone inconsistency: if the passage is formal, avoid slang or casual phrasing",
+      "Practice 14 style/register questions; eliminate answers that shift tone unnecessarily",
+      "Tip: SAT passages are always formal — informal-sounding answer choices are almost always wrong"
+    ]
+  },
+  {
+    date:"2026-07-16", weekday:"Thu", subject:"MATH", phase:2,
+    topic:"Data Analysis – Scatterplot & Correlation",
+    domain:"Problem-Solving & Data",
+    minutes:60,
+    details:[
+      "Read scatterplots: direction (positive/negative), strength (strong/weak), form (linear/nonlinear)",
+      "Line of best fit: estimate slope and y-intercept from a graph",
+      "Correlation ≠ causation — be careful with SAT interpretation questions",
+      "Do 10 SAT scatterplot questions; many ask you to read a specific predicted value"
+    ]
+  },
+  {
+    date:"2026-07-17", weekday:"Fri", subject:"RW", phase:2,
+    topic:"Text Structure – Rhetorical Purpose & Claims",
+    domain:"Craft and Structure",
+    minutes:65,
+    details:[
+      "Distinguish: claim, counterclaim, evidence, concession, rebuttal",
+      "Practice identifying the author's main argument and their approach to opposition",
+      "Do 12 rhetorical analysis questions: 'the author uses this example primarily to…'",
+      "Strategy: ask yourself 'what job does this part of the text do for the argument?'"
+    ]
+  },
+  {
+    date:"2026-07-18", weekday:"Sat", subject:"MATH", phase:2,
+    topic:"Geometry – Basic Trigonometry (sin, cos, tan)",
+    domain:"Geometry",
+    minutes:65,
+    details:[
+      "SOH-CAH-TOA: sin = opp/hyp, cos = adj/hyp, tan = opp/adj",
+      "Practice finding missing sides using trig ratios in right triangles",
+      "Complementary angles: sin(x) = cos(90°−x)",
+      "Do 12 SAT geometry problems involving right triangle trig; draw and label diagrams"
+    ]
+  },
+  {
+    date:"2026-07-20", weekday:"Mon", subject:"RW", phase:2,
+    topic:"Advanced Grammar – Dangling & Misplaced Modifiers",
+    domain:"Standard English Conventions",
+    minutes:60,
+    details:[
+      "Dangling modifier: the described noun must immediately follow the modifier",
+      "Misplaced modifier: adjective/adverb is too far from the word it modifies",
+      "Test: read the modifier, then the first noun after it — do they make sense together?",
+      "Do 14 modifier questions; SAT loves 'Having studied hard, the test was easy' errors"
+    ]
+  },
+  {
+    date:"2026-07-21", weekday:"Tue", subject:"MATH", phase:2,
+    topic:"Geometry – Circle Equations & Arc Length",
+    domain:"Geometry",
+    minutes:65,
+    details:[
+      "Standard form: (x−h)²+(y−k)² = r²; identify center (h,k) and radius r",
+      "Convert from general form to standard form by completing the square",
+      "Arc length = (central angle / 360°) × 2πr; sector area = (angle/360°) × πr²",
+      "Do 12 SAT circle problems; practice both equation-based and geometry-based"
+    ]
+  },
+  {
+    date:"2026-07-22", weekday:"Wed", subject:"RW", phase:2,
+    topic:"Advanced Grammar – Parallel Structure",
+    domain:"Standard English Conventions",
+    minutes:60,
+    details:[
+      "Items in a list/series must be the same grammatical form (all nouns, all gerunds, etc.)",
+      "With correlatives: 'not only… but also…', 'either… or…', 'both… and…'",
+      "Practice 15 parallel structure questions; identify the non-parallel element and fix it",
+      "Tip: rewrite the list in your head and check that each item 'sounds like' the others"
+    ]
+  },
+  {
+    date:"2026-07-23", weekday:"Thu", subject:"MATH", phase:2,
+    topic:"Geometry – Similar Triangles & Scale Ratios",
+    domain:"Geometry",
+    minutes:60,
+    details:[
+      "AA, SAS, SSS similarity criteria; corresponding sides are proportional",
+      "Set up and solve proportions to find missing side lengths",
+      "Perimeter scales by ratio k; area scales by ratio k²",
+      "Do 12 SAT problems; many embed similar triangles inside larger figures"
+    ]
+  },
+  {
+    date:"2026-07-24", weekday:"Fri", subject:"RW", phase:2,
+    topic:"Grammar – Tense Consistency & Sequence",
+    domain:"Standard English Conventions",
+    minutes:60,
+    details:[
+      "Simple past vs. past perfect: 'had done' for the earlier of two past events",
+      "Don't shift tense mid-paragraph without a reason (time-shift word or clause)",
+      "Practice 14 tense questions; identify the 'anchor tense' of the passage first",
+      "Tip: historical passages = simple past; scientific/general truths = simple present"
+    ]
+  },
+  {
+    date:"2026-07-25", weekday:"Sat", subject:"MATH", phase:2,
+    topic:"Phase 2 Math Review – Weeks 1–2",
+    domain:"Review",
+    minutes:70,
+    details:[
+      "Review all Phase 2 math topics: advanced algebra, data analysis, geometry",
+      "Redo 10 most-missed problems from July; write out the full solution process",
+      "Create a personal 'error log': type of error, what rule was violated, how to avoid it",
+      "Do a 22-question timed math section; aim to finish with 3 minutes to spare"
+    ]
+  },
+  {
+    date:"2026-07-27", weekday:"Mon", subject:"RW", phase:2,
+    topic:"Phase 2 R&W Review – Weeks 1–2",
+    domain:"Review",
+    minutes:70,
+    details:[
+      "Review all Phase 2 R&W topics: vocabulary, passage types, expression, grammar",
+      "Redo 10 most-missed problems; this time explain each answer choice in writing",
+      "Update your strategy notes: which question types are still costing you the most time?",
+      "Do a 27-question timed R&W section; track minutes per question"
+    ]
+  },
+  {
+    date:"2026-07-28", weekday:"Tue", subject:"MATH", phase:2,
+    topic:"Speed Drill – Calculator Module",
+    domain:"Speed Practice",
+    minutes:55,
+    details:[
+      "Goal: full calculator section (22 questions) in 30 minutes (target: ≤ 82 sec each)",
+      "Identify which question types slow you down; use calculator only when necessary",
+      "Practice skip-and-come-back: flag hard questions and move on immediately",
+      "After drill: review skipped questions; were they actually hard or just intimidating?"
+    ]
+  },
+  {
+    date:"2026-07-29", weekday:"Wed", subject:"RW", phase:2,
+    topic:"Reading Speed – 4 Passages in 32 Minutes",
+    domain:"Speed Practice",
+    minutes:55,
+    details:[
+      "Goal: ~8 minutes per passage set; allocate 3 min reading + 5 min questions",
+      "Don't re-read the entire passage for every question — go to the relevant lines",
+      "Practice active reading: underline claims, circle transition words as you read",
+      "Debrief: which passage type took the longest? That's your Phase 3 focus area"
+    ]
+  },
+  {
+    date:"2026-07-30", weekday:"Thu", subject:"MATH", phase:2,
+    topic:"Speed Drill – No-Calculator Module",
+    domain:"Speed Practice",
+    minutes:55,
+    details:[
+      "No-calculator section: 20 questions in 25 minutes (~75 sec each)",
+      "Use mental math shortcuts: multiply by 5 = divide by 2 then ×10, etc.",
+      "Practice estimation for multiple-choice questions to eliminate wrong answers fast",
+      "Flag grid-in questions that need more time; return after finishing all MC questions"
+    ]
+  },
+  {
+    date:"2026-07-31", weekday:"Fri", subject:"RW", phase:2,
+    topic:"Error Analysis – Fix Your Weak Points",
+    domain:"Error Analysis",
+    minutes:70,
+    details:[
+      "Gather all wrong answers from July; sort by question type",
+      "For your 2 most-missed types: do 10 fresh practice questions on each",
+      "Write a one-sentence strategy for each question type: 'When I see X, I will do Y'",
+      "Optional: make a quick Anki deck of your 15 most-missed vocabulary words"
+    ]
+  },
+
+  // ── AUGUST ── Phase 3: Mock & Strategy
+  {
+    date:"2026-08-01", weekday:"Sat", subject:"MATH", phase:3,
+    topic:"Full Mock Test – Math (Detailed Review)",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "Complete a full Math section from CB Practice Test 3 or 4 under strict timed conditions",
+      "No breaks; simulate real test environment (desk, pencil, one scrap paper)",
+      "After test: score it immediately; categorize every wrong answer by domain",
+      "Detailed review: for each error, re-solve from scratch without looking at the answer"
+    ]
+  },
+  {
+    date:"2026-08-03", weekday:"Mon", subject:"RW", phase:3,
+    topic:"Full Mock Test – R&W (Detailed Review)",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "Complete a full R&W section from the same CB Practice Test under strict timing",
+      "After test: score it; note both wrong answers AND questions you guessed correctly",
+      "Review every error: identify whether it was a reading error, reasoning error, or trap",
+      "Track your time by passage; identify which passage consistently takes longest"
+    ]
+  },
+  {
+    date:"2026-08-04", weekday:"Tue", subject:"MATH", phase:3,
+    topic:"Error Fix – Algebra Errors from Mock",
+    domain:"Error Analysis",
+    minutes:65,
+    details:[
+      "Pull all Algebra errors from the mock test; re-solve each one correctly",
+      "For each error, write: 'I missed this because ___. Next time I will ___.'",
+      "Do 10 fresh Algebra problems at the same difficulty level",
+      "Focus: linear equations, systems, word problems — highest Algebra volume on SAT"
+    ]
+  },
+  {
+    date:"2026-08-05", weekday:"Wed", subject:"RW", phase:3,
+    topic:"Error Fix – Information & Ideas from Mock",
+    domain:"Error Analysis",
+    minutes:65,
+    details:[
+      "Pull all Information & Ideas errors (main idea, inference, evidence, vocabulary)",
+      "Re-read the passage section for each error; understand why the correct answer is correct",
+      "Note: did you rush? misread the question? choose too extreme an answer?",
+      "Do 12 fresh Information & Ideas questions to rebuild confidence in this domain"
+    ]
+  },
+  {
+    date:"2026-08-06", weekday:"Thu", subject:"MATH", phase:3,
+    topic:"Error Fix – Advanced Math from Mock",
+    domain:"Error Analysis",
+    minutes:65,
+    details:[
+      "Pull all Advanced Math errors (quadratics, polynomials, functions, exponentials)",
+      "Re-derive the solution step-by-step; identify the exact step where you went wrong",
+      "Do 10 targeted Advanced Math problems matching your error types",
+      "Review: polynomial division, rational expressions, function composition — which is shakiest?"
+    ]
+  },
+  {
+    date:"2026-08-07", weekday:"Fri", subject:"RW", phase:3,
+    topic:"Error Fix – Grammar Errors from Mock",
+    domain:"Error Analysis",
+    minutes:60,
+    details:[
+      "Pull all Standard English Conventions errors; categorize by grammar rule",
+      "Review the specific rules you broke (sentence boundary, tense, parallel structure, etc.)",
+      "Do 15 grammar drill questions targeting your most-missed rule types",
+      "Final grammar checklist: boundary → agreement → modifier → tense → parallel → pronoun"
+    ]
+  },
+  {
+    date:"2026-08-08", weekday:"Sat", subject:"MATH", phase:3,
+    topic:"Error Fix – Geometry & Data from Mock",
+    domain:"Error Analysis",
+    minutes:65,
+    details:[
+      "Pull Geometry and Data errors; re-draw diagrams for geometry errors",
+      "For Data errors: practice reading every axis label and unit before answering",
+      "Do 10 fresh geometry problems + 8 data analysis problems",
+      "Quick formula review: circle (area, arc, equation), triangle similarity, trig ratios"
+    ]
+  },
+  {
+    date:"2026-08-10", weekday:"Mon", subject:"RW", phase:3,
+    topic:"Error Fix – Expression of Ideas from Mock",
+    domain:"Error Analysis",
+    minutes:60,
+    details:[
+      "Pull Expression of Ideas errors (transitions, organization, add/delete, style)",
+      "Re-read each passage section; understand the logical flow that led to the correct answer",
+      "Do 14 Expression of Ideas questions; time yourself at ~45 seconds each",
+      "Tip: Expression questions are the most 'fixable' — clear logic wins every time"
+    ]
+  },
+  {
+    date:"2026-08-11", weekday:"Tue", subject:"MATH", phase:3,
+    topic:"Quick Review – Formulas to Memorize for Test Day",
+    domain:"Formula Review",
+    minutes:50,
+    details:[
+      "Memorize: quadratic formula, distance formula, slope formula, circle equations",
+      "Memorize: area formulas (triangle, circle, trapezoid), volume formulas (sphere, cylinder, cone)",
+      "The SAT provides a formula box — but you save time if these are automatic",
+      "Do a 15-minute flash card session: formula → recall → check; repeat for shaky ones"
+    ]
+  },
+  {
+    date:"2026-08-12", weekday:"Wed", subject:"RW", phase:3,
+    topic:"Quick Review – High-Frequency SAT Vocabulary",
+    domain:"Vocabulary",
+    minutes:50,
+    details:[
+      "Review your 50-word master list; cull to 25 highest-priority words",
+      "Focus on words with multiple meanings or deceptive connotations",
+      "Practice: given 5 sentences, choose the word that fits each context",
+      "Create final 'day-before' flashcard set (10 words max) for last-minute review"
+    ]
+  },
+  {
+    date:"2026-08-13", weekday:"Thu", subject:"MATH", phase:3,
+    topic:"Strategy – Math Without Calculator",
+    domain:"Strategy",
+    minutes:55,
+    details:[
+      "Identify 5 SAT problem types where using a calculator wastes time vs. mental math",
+      "Practice: plug in numbers for abstract variable problems to find patterns",
+      "Strategy for grid-ins: estimate first to check if your answer is reasonable",
+      "Time allocation: spend ≤60 sec on easy Q, ≤90 sec on medium Q, ≤120 sec on hard Q"
+    ]
+  },
+  {
+    date:"2026-08-14", weekday:"Fri", subject:"RW", phase:3,
+    topic:"Strategy – Optimizing Time in R&W",
+    domain:"Strategy",
+    minutes:55,
+    details:[
+      "Order of attack: do easy grammar Qs first, save long reading sets for later",
+      "For passage questions: read the question first, then read only the relevant lines",
+      "Elimination strategy: cross out 2 clearly wrong answers, then compare the final 2",
+      "Avoid 'overthinking': if you've narrowed to 2 and are unsure, pick the more conservative choice"
+    ]
+  },
+  {
+    date:"2026-08-15", weekday:"Sat", subject:"MATH", phase:3,
+    topic:"Mock Math – CB Practice Test 5",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "Full official CB Practice Test 5 Math section under real test conditions",
+      "Set a timer; no phone; use official answer sheet format",
+      "Score immediately after; record your score and compare to previous mock",
+      "Detailed review next session: sort errors by domain, not just right/wrong count"
+    ]
+  },
+  {
+    date:"2026-08-17", weekday:"Mon", subject:"RW", phase:3,
+    topic:"Mock R&W – CB Practice Test 5",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "Full official CB Practice Test 5 R&W section — complete the whole test (both modules)",
+      "Track: time per passage, number of questions you skipped and returned to",
+      "Score it; note whether your score improved from the August 3 mock",
+      "Identify the single question type that cost you the most points this mock"
+    ]
+  },
+  {
+    date:"2026-08-18", weekday:"Tue", subject:"MATH", phase:3,
+    topic:"Mock Analysis – Identifying Error Patterns",
+    domain:"Error Analysis",
+    minutes:65,
+    details:[
+      "Sort mock errors into: careless arithmetic, wrong formula, misread question, time pressure",
+      "Which domain has the most errors? That gets extra focus this week",
+      "Look for test-level patterns: are errors concentrated in questions 15–22 (fatigue)?",
+      "Set a target: reduce total wrong answers by 2–3 on the next mock"
+    ]
+  },
+  {
+    date:"2026-08-19", weekday:"Wed", subject:"RW", phase:3,
+    topic:"Mock Analysis – Identifying R&W Error Patterns",
+    domain:"Error Analysis",
+    minutes:65,
+    details:[
+      "Sort errors: Information & Ideas vs. Craft & Structure vs. Expression vs. Grammar",
+      "Time analysis: which passages consistently took longer? Plan to tackle those last",
+      "Review your correct guesses — do you understand WHY those are right?",
+      "Actionable plan: pick 1 question type to drill every day until the real test"
+    ]
+  },
+  {
+    date:"2026-08-20", weekday:"Thu", subject:"MATH", phase:3,
+    topic:"Final Weak Spot Review – Math",
+    domain:"Review",
+    minutes:65,
+    details:[
+      "Focus only on your personal 2–3 weakest math topics (from error log)",
+      "Do 20 targeted questions in those areas at medium–hard difficulty",
+      "Quick mental walkthrough of all formulas; time yourself writing them from memory",
+      "Positive mindset: review what you CAN do well, not only what you can't"
+    ]
+  },
+  {
+    date:"2026-08-21", weekday:"Fri", subject:"RW", phase:3,
+    topic:"Final Weak Spot Review – R&W",
+    domain:"Review",
+    minutes:65,
+    details:[
+      "Focus on your personal 2 weakest R&W question types (from error log)",
+      "Do 20 targeted questions in those areas",
+      "Re-read your strategy notes; condense each to a single actionable rule",
+      "Practice pacing: read 1 full passage + answer 10 questions in ≤13 minutes"
+    ]
+  },
+  {
+    date:"2026-08-22", weekday:"Sat", subject:"MATH", phase:3,
+    topic:"Full Mock SAT – Late August (Math)",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "Full timed Math test (both modules) — simulate exact SAT Digital test experience",
+      "Adaptive difficulty: module 2 is harder if you do well on module 1 — that's good!",
+      "Record score; this is your most accurate predictor of test-day performance",
+      "After test: rest, don't over-review; save detailed analysis for Monday"
+    ]
+  },
+  {
+    date:"2026-08-24", weekday:"Mon", subject:"RW", phase:3,
+    topic:"Full Mock SAT – Late August (R&W)",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "Full timed R&W test (both modules) — note your mental energy level",
+      "This should be your clearest picture of test-day performance",
+      "Score and record; compare to all previous mock scores — are you trending up?",
+      "Brief review: note 3 things you did well and 1 thing to fix before the real test"
+    ]
+  },
+  {
+    date:"2026-08-25", weekday:"Tue", subject:"MATH", phase:3,
+    topic:"Final Review – Test Day Math Strategies",
+    domain:"Final Review",
+    minutes:55,
+    details:[
+      "Strategy summary: plug-in, pick-a-number, backsolve — when to use each",
+      "Time management: adaptive module 2 — stay calm if it feels harder (it should)",
+      "Last-minute formula review: write out the 10 most important formulas from memory",
+      "Mental prep: visualize moving confidently through each question type"
+    ]
+  },
+  {
+    date:"2026-08-26", weekday:"Wed", subject:"RW", phase:3,
+    topic:"Final Review – Test Day Prep (R&W)",
+    domain:"Final Review",
+    minutes:55,
+    details:[
+      "Confirm your attack order, time budget per passage, and elimination habits",
+      "Re-read your 1-page strategy sheet for each R&W question type",
+      "Light practice only: 10 questions max — don't drain yourself 2 days before the test",
+      "Practical prep: gather materials, check test center location and time, set alarm"
+    ]
+  },
+  {
+    date:"2026-08-27", weekday:"Thu", subject:"MATH", phase:3,
+    topic:"Full Mock Test Math – Final Detailed Analysis",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "One final full Math mock if test date is still >1 week away; otherwise rest",
+      "Timed, strict, real conditions — this is your last data point",
+      "Full error analysis; confirm if weak spots have improved since the Aug 15 mock",
+      "Goal check: are you on track for 730+ Math? If not, identify the 5 quickest wins"
+    ]
+  },
+  {
+    date:"2026-08-28", weekday:"Fri", subject:"RW", phase:3,
+    topic:"Full Mock Test R&W – Final Detailed Analysis",
+    domain:"Mock Test",
+    minutes:90,
+    details:[
+      "One final full R&W mock if test date is still >1 week away; otherwise rest",
+      "After test: confirm your total projected score — are you at 1350+ territory?",
+      "Quick review only: don't introduce new strategies this close to the test",
+      "Goal check: any single quick-fix that could gain 1–2 more correct answers?"
+    ]
+  },
+  {
+    date:"2026-08-29", weekday:"Sat", subject:"MATH", phase:3,
+    topic:"Error Fix – Algebra (Post-Final Mock)",
+    domain:"Error Analysis",
+    minutes:55,
+    details:[
+      "Light session: fix only Algebra errors from the latest mock (do not re-do everything)",
+      "Maximum 15 questions; focus on understanding, not volume",
+      "Confirm mental shortcuts: slope, linear systems, quadratic roots are automatic",
+      "Rest well tonight — recovery is part of prep"
+    ]
+  },
+  {
+    date:"2026-08-31", weekday:"Mon", subject:"RW", phase:3,
+    topic:"Error Fix – Information & Ideas (Post-Final Mock)",
+    domain:"Error Analysis",
+    minutes:50,
+    details:[
+      "Light session: review 10 final Information & Ideas questions from your last mock",
+      "Reinforce: main idea, evidence, inference — your personal strategies for each",
+      "No new content today; confidence review only",
+      "Tomorrow is the real test: sleep 8 hours, eat well, arrive early — you've done the work ✓"
+    ]
+  }
+];
+
+const STORAGE_KEY = 'sat_plan_2026_en_v2';
+let state = {};
+let currentFilter = 'all';
+let currentSearch = '';
+const TODAY = '2026-06-01';
+
+function loadState() {
+  try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = JSON.parse(raw); } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function getState(date) {
+  return state[date] || { done: false, note: '' };
+}
+
+function toggleDone(date) {
+  const s = getState(date);
+  s.done = !s.done;
+  state[date] = s;
+  saveState();
+  refreshCard(date);
+  updateProgress();
+}
+
+function saveNote(date, val) {
+  const s = getState(date);
+  s.note = val;
+  state[date] = s;
+  saveState();
+  const card = document.querySelector(`[data-date="${date}"]`);
+  if (card) card.classList.toggle('has-note', !!val.trim());
+}
+
+function refreshCard(date) {
+  const card = document.querySelector(`[data-date="${date}"]`);
+  if (!card) return;
+  const s = getState(date);
+  card.classList.toggle('done', s.done);
+  applyFilter(card);
+}
+
+function updateProgress() {
+  let rwDone = 0, mathDone = 0;
+  const rwTotal = SCHEDULE.filter(d => d.subject === 'RW').length;
+  const mathTotal = SCHEDULE.filter(d => d.subject === 'MATH').length;
+  SCHEDULE.forEach(d => {
+    if (getState(d.date).done) {
+      if (d.subject === 'RW') rwDone++;
+      else mathDone++;
+    }
+  });
+  const totalDone = rwDone + mathDone;
+  const totalAll = SCHEDULE.length;
+  document.getElementById('rw-prog-text').textContent = `${rwDone} / ${rwTotal}`;
+  document.getElementById('math-prog-text').textContent = `${mathDone} / ${mathTotal}`;
+  document.getElementById('total-prog-text').textContent = `${totalDone} / ${totalAll}`;
+  document.getElementById('rw-prog-bar').style.width = (rwDone/rwTotal*100) + '%';
+  document.getElementById('math-prog-bar').style.width = (mathDone/mathTotal*100) + '%';
+  document.getElementById('total-prog-bar').style.width = (totalDone/totalAll*100) + '%';
+}
+
+function applyFilter(card) {
+  const subj = card.dataset.subject;
+  const phase = card.dataset.phase;
+  const done = card.classList.contains('done');
+  const topic = card.dataset.topic.toLowerCase();
+  let show = true;
+  if (currentFilter === 'RW') show = subj === 'RW';
+  else if (currentFilter === 'MATH') show = subj === 'MATH';
+  else if (currentFilter === 'p1') show = phase === '1';
+  else if (currentFilter === 'p2') show = phase === '2';
+  else if (currentFilter === 'p3') show = phase === '3';
+  else if (currentFilter === 'done') show = done;
+  else if (currentFilter === 'todo') show = !done;
+  if (show && currentSearch) show = topic.includes(currentSearch.toLowerCase());
+  card.classList.toggle('hidden', !show);
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.day-card').forEach(c => applyFilter(c));
+  checkEmpty();
+}
+
+function doSearch(val) {
+  currentSearch = val;
+  document.querySelectorAll('.day-card').forEach(c => applyFilter(c));
+  checkEmpty();
+}
+
+function checkEmpty() {
+  const visible = document.querySelectorAll('.day-card:not(.hidden)').length;
+  document.getElementById('empty-state').style.display = visible === 0 ? 'block' : 'none';
+}
+
+function resetAll() {
+  if (!confirm('Reset all progress? This cannot be undone.')) return;
+  state = {};
+  saveState();
+  document.querySelectorAll('.day-card').forEach(card => {
+    card.classList.remove('done', 'has-note');
+    const ta = card.querySelector('.note-input');
+    if (ta) ta.value = '';
+  });
+  updateProgress();
+}
+
+function toggleNote(date) {
+  const card = document.querySelector(`[data-date="${date}"]`);
+  if (card) card.classList.toggle('expanded');
+}
+
+function buildUI() {
+  const main = document.getElementById('main-content');
+  const months = {};
+  SCHEDULE.forEach(d => {
+    const m = d.date.substring(0,7);
+    if (!months[m]) months[m] = [];
+    months[m].push(d);
+  });
+
+  const monthNames = { '2026-06': 'June 2026', '2026-07': 'July 2026', '2026-08': 'August 2026' };
+  const phaseNames = { 1: 'Phase 1 — Foundation', 2: 'Phase 2 — Deep Practice', 3: 'Phase 3 — Mock & Strategy' };
+  const phaseForMonth = { '2026-06': 1, '2026-07': 2, '2026-08': 3 };
+
+  Object.entries(months).forEach(([month, days]) => {
+    const phase = phaseForMonth[month];
+    const rwCount = days.filter(d => d.subject === 'RW').length;
+    const mathCount = days.filter(d => d.subject === 'MATH').length;
+
+    const mb = document.createElement('div');
+    mb.className = 'month-block';
+    mb.id = `month-${month}`;
+    mb.innerHTML = `
+      <div class="month-header">
+        <span class="month-name">${monthNames[month]}</span>
+        <span class="phase-badge phase-${phase}">${phaseNames[phase]}</span>
+        <div class="month-stats">
+          <span><span style="color:var(--rw)">📖</span> ${rwCount} R&W days</span>
+          <span><span style="color:var(--math)">🔢</span> ${mathCount} Math days</span>
+        </div>
+      </div>
+    `;
+
+    const weeks = {};
+    days.forEach(d => {
+      const dt = new Date(d.date);
+      const jan1 = new Date(dt.getFullYear(), 0, 1);
+      const weekNum = Math.ceil(((dt - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+      if (!weeks[weekNum]) weeks[weekNum] = [];
+      weeks[weekNum].push(d);
+    });
+
+    Object.entries(weeks).forEach(([wk, wdays]) => {
+      const wg = document.createElement('div');
+      wg.className = 'week-group';
+      const firstDate = wdays[0].date;
+      const lastDate = wdays[wdays.length-1].date;
+      const f = firstDate.slice(5).replace('-','/');
+      const l = lastDate.slice(5).replace('-','/');
+      wg.innerHTML = `<div class="week-label">Week ${f} – ${l}</div>`;
+
+      const grid = document.createElement('div');
+      grid.className = 'week-grid';
+
+      wdays.forEach(d => {
+        const s = getState(d.date);
+        const isToday = d.date === TODAY;
+        const card = document.createElement('div');
+        card.className = `day-card ${d.subject === 'RW' ? 'rw-card' : 'math-card'}${s.done ? ' done' : ''}${isToday ? ' today' : ''}${s.note ? ' has-note' : ''}`;
+        card.dataset.date = d.date;
+        card.dataset.subject = d.subject;
+        card.dataset.phase = d.phase;
+        card.dataset.topic = d.topic;
+
+        const badge = d.subject === 'RW'
+          ? '<span class="day-badge rw-badge">R&W</span>'
+          : '<span class="day-badge math-badge">Math</span>';
+
+        const dateFormatted = d.date.slice(8) + '/' + d.date.slice(5,7);
+
+        const detailsHTML = d.details
+          ? '<ul class="detail-list">' + d.details.map(item => `<li>${item}</li>`).join('') + '</ul>'
+          : '';
+
+        const timePill = d.minutes
+          ? `<span class="time-pill">⏱ ~${d.minutes} min</span>`
+          : '';
+
+        card.innerHTML = `
+          <div class="today-dot"></div>
+          <div class="check-box" onclick="toggleDone('${d.date}')">
+            <span class="check-icon">✓</span>
+          </div>
+          <div class="card-content">
+            <div class="card-top">
+              <span class="date-text">${dateFormatted} ${d.weekday}</span>
+              ${badge}
+              <span class="domain-tag">${d.domain}</span>
+            </div>
+            <div class="topic-text">${d.topic}</div>
+            ${detailsHTML}
+            ${timePill}
+            <div class="note-area">
+              <textarea class="note-input" placeholder="Notes, key points to remember..." rows="2"
+                onchange="saveNote('${d.date}', this.value)"
+                oninput="saveNote('${d.date}', this.value)"
+              >${s.note || ''}</textarea>
+            </div>
+            <button class="note-btn" onclick="toggleNote('${d.date}')">📝 Add note</button>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      wg.appendChild(grid);
+      mb.appendChild(wg);
+    });
+
+    main.appendChild(mb);
+  });
+}
+
+loadState();
+buildUI();
+updateProgress();
+</script>
+</body>
+</html>
